@@ -60,6 +60,7 @@ Spuštění:
 |---|---|
 | `--input <cesta>` | vstupní TGA obrázek (povinný) |
 | `--output <cesta>` | soubor, kam se uloží výsledek (povinný) |
+
 Argumenty lze zadat v libovolném pořadí. Pokud některý chybí, je zadán vícekrát nebo je bez hodnoty, program vypíše chybovou hlášku a skončí s kódem 1. Stejně skončí, pokud se vstupní soubor nepodaří načíst nebo má nepodporovaný formát.
 Pokud je vše zadáno správně, program vypíše rozměry obrázku a čeká na příkazy. Příkazy lze psát ručně v terminálu, nebo je připravit předem do souboru (například `cmds.txt`) a předat programu pomocí `< cmds.txt`.
 
