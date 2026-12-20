@@ -1,4 +1,4 @@
-# Photoshop-TGA – projekt do UPR
+# Photoshop-TGA – projekt pro UPR
 
 Tento program je konzolová utilita v jazyce C pro úpravu a ukládání 24bitových TGA obrázků. Program načte TGA obrázek, provede na něm příkazy, které zadá uživatel, a výsledek uloží na disk.
 
