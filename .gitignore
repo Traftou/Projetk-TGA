@@ -1,0 +1,10 @@
+*.o
+photoshop
+photoshop_asan
+out.tga
+preview.png
+*.dSYM/
+1.png
+carmack.tga
+25519
+25519.pub
