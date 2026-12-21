@@ -62,7 +62,7 @@ int Load(const char *zhol, Image *img){
     }
     fclose(file);
 
-    if(!(header.descriptor & 0x20)) {
+    if(!(header.descriptor & 0x20)){
         Vertical_FLIP(winx, width, height);
     }
 

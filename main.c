@@ -55,6 +55,7 @@ int main(int argc, char *argv[]) {
     Image img = {0};
     if(!Load(input, &img)){
         fprintf(stderr,"Chyba chyba, chuba s obrazkem mamamia\n");
+        return 1;
     }
 
     info(&img);

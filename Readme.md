@@ -1,6 +1,7 @@
 # Photoshop-TGA – projekt pro UPR
 
-Tento program je konzolová utilita v jazyce C pro úpravu a ukládání 24bitových TGA obrázků. Program načte TGA obrázek, provede na něm příkazy, které zadá uživatel, a výsledek uloží na disk.
+Konzolový program v jazyce C pro úpravu 24bitových TGA obrázků. Program načte obrázek, provede na něm příkazy, které zadá uživatel, a výsledek
+uloží do souboru.
 
 Při práci na projektu jsem použil tyto zdroje:
 - https://mrlvsb.github.io/upr-skripta/c/aplikovane_ulohy/tga.html
@@ -20,23 +21,26 @@ Při práci na projektu jsem použil tyto zdroje:
 
 | Příkaz | Popis |
 |---|---|
-| `resize w,h` | Změní velikost obrázku na šířku `w` a výšku `h`. Pro každý pixel nového obrázku se v procentech spočítá pozice v původním obrázku (metoda nejbližšího souseda). |
+| `resize w,h` | Změní velikost obrázku na šířku `w` a výšku `h`. 
+    Pro každý pixel nového obrázku se v procentech spočítá pozice v původním obrázku (metoda nejbližšího souseda). |
 | `crop x,y,w,h` | Ponechá jen obdélníkový výřez o šířce `w` a výšce `h`. Levý horní roh výřezu je v bodě `(x, y)`. |
-| `copy x1,y1,w,h x2,y2` | Zkopíruje výřez `w`×`h` z pozice `(x1, y1)` na pozici `(x2, y2)`. Překrývající se oblasti fungují správně, protože se výřez nejdřív uloží do dočasného bufferu. |
-| `move x,y` | Posune obrázek o `x` pixelů dolů (záporné číslo = nahoru) a o `y` pixelů doprava (záporné číslo = doleva). Pixely, které vypadnou z obrázku, se vrátí z opačné strany. |
+| `copy x1,y1,w,h x2,y2` | Zkopíruje výřez `w`×`h` z pozice `(x1, y1)` na pozici `(x2, y2)`. 
+    Překrývající se oblasti fungují správně, protože se výřez nejdřív uloží do dočasného bufferu. |
+| `move x,y` | Posune obrázek o `x` pixelů dolů (záporné číslo = nahoru) a o `y` pixelů doprava (záporné číslo = doleva). 
+    Pixely, které vypadnou z obrázku, se vrátí z opačné strany. |
 | `bw` | Převede obrázek do odstínů šedi (průměr složek R, G, B). |
 | `info` | Vypíše aktuální rozměry obrázku. |
 | `save` | Uloží aktuální obrázek do souboru zadaného v `--output`. |
 | `exit` | Uloží obrázek a ukončí program. |
 
-Všechny úpravy se dělají v paměti. Na disk se obrázek zapisuje jen příkazy `save` a `exit`. Pokud uživatel zadá neznámý příkaz nebo špatné argumenty, program vypíše chybovou hlášku a čeká na další příkaz.
+Úpravy se dělají jen v paměti, na disk se zapisuje až příkazem `save` nebo `exit`. 
+Při neznámém příkazu nebo špatných argumentech program vypíše chybu a čeká na další příkaz.
 
 ## Podporovaný formát
 
-- Program podporuje nekomprimované 24bitové barevné (RGB) TGA obrázky.
-- Maximální rozměr obrázku je 65535 × 65535 pixelů.
-- Počátek obrázku je vlevo nahoře, tedy v bodě (0, 0).
-- Jiné formáty program odmítne s chybovou hláškou.
+Program umí nekomprimované 24bitové barevné (RGB) TGA obrázky. 
+Jiné formáty odmítne s chybovou hláškou. Uložený obrázek má počátek (0, 0)
+vlevo nahoře.
 
 ## Překlad a spuštění
 
@@ -61,8 +65,11 @@ Spuštění:
 | `--input <cesta>` | vstupní TGA obrázek (povinný) |
 | `--output <cesta>` | soubor, kam se uloží výsledek (povinný) |
 
-Argumenty lze zadat v libovolném pořadí. Pokud některý chybí, je zadán vícekrát nebo je bez hodnoty, program vypíše chybovou hlášku a skončí s kódem 1. Stejně skončí, pokud se vstupní soubor nepodaří načíst nebo má nepodporovaný formát.
-Pokud je vše zadáno správně, program vypíše rozměry obrázku a čeká na příkazy. Příkazy lze psát ručně v terminálu, nebo je připravit předem do souboru (například `cmds.txt`) a předat programu pomocí `< cmds.txt`.
+Oba argumenty jsou povinné a mohou být v libovolném pořadí. Pokud některý chybí, je zadán dvakrát nebo nemá hodnotu, program vypíše chybu a skončí
+s kódem 1. Stejně skončí, když se vstupní soubor nepodaří načíst.
+
+Po načtení program vypíše rozměry obrázku a čte příkazy ze vstupu, jeden na řádek. 
+Příkazy lze psát ručně, nebo je dát do souboru (např. `cmds.txt`) a předat programu pomocí `< cmds.txt`
 
 ## Příklad příkazů
 ```
@@ -75,4 +82,3 @@ move 20,35
 bw
 exit
 ```
-Co se stane: obrázek se zmenší nebo zvětší na 256×256, posune se o 20 pixelů nahoru, ponechá se výřez 128×128 od bodu (20, 20), blok 10×10 z pozice (5, 5) se zkopíruje na pozici (35, 20), obrázek se uloží, potom se posune o 20 pixelů dolů a o 35 doprava, převede se na černobílý a při ukončení programu se znovu uloží.
